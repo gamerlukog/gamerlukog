@@ -6,8 +6,9 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 
-MODEL_FILE = r"C:\Users\dynes_a8o3v6h\.antigravity\startup project\materials-DB\startup\material_db\material_classifier.joblib"
-DB_NAME = r"C:\Users\dynes_a8o3v6h\.antigravity\startup project\materials-DB\startup\material_db\database.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_NAME = os.path.join(BASE_DIR, "database.db")
+MODEL_FILE = os.path.join(BASE_DIR, "material_classifier.joblib")
 
 def train_model():
     conn = sqlite3.connect(DB_NAME)

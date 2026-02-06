@@ -7,7 +7,8 @@ import os
 app = Flask(__name__)
 app.secret_key = "supersecretkey"
 
-UPLOAD_FOLDER = r"C:\Users\dynes_a8o3v6h\.antigravity\startup project\materials-DB\startup\material_db\uploads"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 init_db()
