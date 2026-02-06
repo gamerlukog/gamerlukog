@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="card" style="max-width: 600px; margin: 40px auto;">
+    <h3>Edit Record</h3>
+    <p class="mb-24" style="color: var(--text-secondary); font-size: 0.85rem;">Modify properties for <strong>{{
+            material[1] }}</strong>.</p>
+
+    <form method="POST">
+        <div class="form-grid">
+            <div class="mb-24">
+                <label>Name</label>
+                <input type="text" name="name" value="{{ material[1] }}" required>
+            </div>
+            <div class="mb-24">
+                <label>Category</label>
+                <input type="text" name="category" value="{{ material[2] }}" required>
+            </div>
+            <div class="mb-24">
+                <label>Force</label>
+                <input type="number" step="any" name="force" value="{{ material[3] }}" required>
+            </div>
+            <div class="mb-24">
+                <label>Stress</label>
+                <input type="number" step="any" name="stress" value="{{ material[4] }}" required>
+            </div>
+            <div class="mb-24">
+                <label>Strain</label>
+                <input type="number" step="any" name="strain" value="{{ material[5] }}" required>
+            </div>
+            <div class="mb-24">
+                <label>Elasticity</label>
+                <input type="number" step="any" name="elasticity" value="{{ material[6] }}" required>
+            </div>
+        </div>
+        <div class="mt-24 flex gap-12">
+            <button type="submit" style="flex: 2;">Save</button>
+            <a href="/" style="text-decoration: none; flex: 1;">
+                <button type="button" class="secondary w-full">Cancel</button>
+            </a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

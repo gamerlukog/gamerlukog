@@ -1,7 +1,7 @@
 import sqlite3
 import os
 
-DB_NAME = "database.db"
+DB_NAME = r"C:\Users\dynes_a8o3v6h\.antigravity\startup project\materials-DB\startup\material_db\database.db"
 
 def get_db():
     conn = sqlite3.connect(DB_NAME)

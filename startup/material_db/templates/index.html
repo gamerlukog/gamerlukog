@@ -1,53 +1,171 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<h2>Material Database</h2>
-
-<!-- SEARCH -->
-<form method="get">
-    <input type="text" name="search" placeholder="Search material...">
-    <button type="submit">Search</button>
-</form>
-
-<!-- CATEGORY LINKS -->
-<div style="margin:10px 0;">
-    <a href="/category/Metals">Metals</a> |
-    <a href="/category/Polymers">Polymers</a> |
-    <a href="/category/Ceramics">Ceramics</a> |
-    <a href="/category/Composites">Composites</a> |
-    <a href="/logout">Logout</a>
+<div class="justify-between align-center mb-24 flex">
+    <h2>Repository</h2>
+    <div class="flex gap-12">
+        <a href="/category/Metals" class="nav-link">Metals</a>
+        <a href="/category/Polymers" class="nav-link">Polymers</a>
+        <a href="/category/Ceramics" class="nav-link">Ceramics</a>
+        <a href="/category/Composites" class="nav-link">Composites</a>
+    </div>
 </div>
 
-<!-- UPLOAD EXCEL -->
-<form action="/upload" method="post" enctype="multipart/form-data">
-    <input type="file" name="file" required>
-    <button type="submit">Upload Excel</button>
-</form>
+<!-- COMPACT SEARCH & FILTERS -->
+<section class="card">
+    <h3>Filters</h3>
+    <form method="get">
+        <div class="form-grid">
+            <div style="grid-column: span 2;">
+                <label>Search Name</label>
+                <input type="text" name="search" placeholder="Type material name..."
+                    value="{{ request.args.get('search', '') }}">
+            </div>
+            <div>
+                <label>Force (Min/Max)</label>
+                <div class="flex gap-12">
+                    <input type="number" step="any" name="min_force" placeholder="0"
+                        value="{{ request.args.get('min_force', '') }}">
+                    <input type="number" step="any" name="max_force" placeholder="Max"
+                        value="{{ request.args.get('max_force', '') }}">
+                </div>
+            </div>
+            <div>
+                <label>Stress (Min/Max)</label>
+                <div class="flex gap-12">
+                    <input type="number" step="any" name="min_stress" placeholder="0"
+                        value="{{ request.args.get('min_stress', '') }}">
+                    <input type="number" step="any" name="max_stress" placeholder="Max"
+                        value="{{ request.args.get('max_stress', '') }}">
+                </div>
+            </div>
+            <div>
+                <label>Strain (Min/Max)</label>
+                <div class="flex gap-12">
+                    <input type="number" step="any" name="min_strain" placeholder="0"
+                        value="{{ request.args.get('min_strain', '') }}">
+                    <input type="number" step="any" name="max_strain" placeholder="Max"
+                        value="{{ request.args.get('max_strain', '') }}">
+                </div>
+            </div>
+            <div>
+                <label>Elasticity (Min/Max)</label>
+                <div class="flex gap-12">
+                    <input type="number" step="any" name="min_elasticity" placeholder="0"
+                        value="{{ request.args.get('min_elasticity', '') }}">
+                    <input type="number" step="any" name="max_elasticity" placeholder="Max"
+                        value="{{ request.args.get('max_elasticity', '') }}">
+                </div>
+            </div>
+        </div>
+        <div class="mt-24">
+            <button type="submit">Refine Results</button>
+            <a href="/"
+                style="margin-left: 16px; color: var(--text-secondary); text-decoration: none; font-size: 0.8rem;">Clear
+                All</a>
+        </div>
+    </form>
+</section>
 
-<!-- DOWNLOAD -->
-<a href="/download" class="btn btn-primary">Download Data as Excel</a>
+<!-- AI & DATA OPERATIONS -->
+<div class="form-grid mb-24">
+    <!-- MINIMALIST ML -->
+    <section class="card">
+        <h3>Intelligence</h3>
+        {% if session.get('ml_message') %}
+        <div class="status success">{{ session.pop('ml_message') }}</div>
+        {% endif %}
 
-<!-- MATERIAL TABLE -->
-<table border="1" cellpadding="8" cellspacing="0">
-    <tr>
-        <th>Name</th>
-        <th>Category</th>
-        <th>Force</th>
-        <th>Stress</th>
-        <th>Strain</th>
-        <th>Elasticity</th>
-    </tr>
+        <form action="/predict" method="post">
+            <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="mb-24">
+                    <label>Force</label>
+                    <input type="number" step="any" name="force" required>
+                </div>
+                <div class="mb-24">
+                    <label>Stress</label>
+                    <input type="number" step="any" name="stress" required>
+                </div>
+                <div>
+                    <label>Strain</label>
+                    <input type="number" step="any" name="strain" required>
+                </div>
+                <div>
+                    <label>Elasticity</label>
+                    <input type="number" step="any" name="elasticity" required>
+                </div>
+            </div>
 
-    {% for m in materials %}
-    <tr>
-        <td>{{ m[1] }}</td>
-        <td>{{ m[2] }}</td>
-        <td>{{ m[3] }}</td>
-        <td>{{ m[4] }}</td>
-        <td>{{ m[5] }}</td>
-        <td>{{ m[6] }}</td>
-    </tr>
-    {% endfor %}
-</table>
+            <div class="mt-24 flex align-center justify-between">
+                <button type="submit">Predict</button>
+                <form action="/train" method="post" style="margin: 0; display: inline;">
+                    <button type="submit" class="secondary">Train</button>
+                </form>
+            </div>
+        </form>
+
+        {% if session.get('ml_prediction') %}
+        <div class="mt-24 status success">
+            <strong>Result:</strong> {{ session.pop('ml_prediction') }}
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- DATA OPS -->
+    <section class="card">
+        <h3>Management</h3>
+        <form action="/upload" method="post" enctype="multipart/form-data" class="mb-24">
+            <label>Upload Dataset (.xlsx, .csv)</label>
+            <input type="file" name="file" accept=".xlsx, .csv" required class="mb-24">
+            <button type="submit" class="w-full">Upload</button>
+        </form>
+
+        <div class="flex gap-12">
+            <a href="/download" style="flex: 1;"><button class="secondary w-full">Excel</button></a>
+            <a href="/download_csv" style="flex: 1;"><button class="secondary w-full">CSV</button></a>
+        </div>
+    </section>
+</div>
+
+<!-- INVENTORY TABLE -->
+<section class="card">
+    <div class="justify-between align-center flex">
+        <h3>Inventory</h3>
+        <span style="color: var(--text-secondary); font-size: 0.75rem;">Total: {{ materials|length }}</span>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Identifier</th>
+                    <th>Class</th>
+                    <th>Force</th>
+                    <th>Stress</th>
+                    <th>Strain</th>
+                    <th>Elasticity</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in materials %}
+                <tr>
+                    <td>{{ m[1] }}</td>
+                    <td><span
+                            style="border: 1px solid var(--border-color); padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 500;">{{
+                            m[2] }}</span></td>
+                    <td>{{ m[3] }}</td>
+                    <td>{{ m[4] }}</td>
+                    <td>{{ m[5] }}</td>
+                    <td>{{ m[6] }}</td>
+                    <td>
+                        <a href="/update/{{ m[0] }}"
+                            style="color: var(--text-primary); text-decoration: none; font-size: 0.75rem; border-bottom: 1px solid #333;">Edit</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
 
 {% endblock %}

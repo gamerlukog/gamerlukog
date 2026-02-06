@@ -1,17 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Material DB</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </head>
+
 <body>
-    <h1>Material Properties Database</h1>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/upload">Upload Excel</a>
-    </nav>
-    <hr>
-    {% block content %}{% endblock %}
+    <header>
+        <h1>Analytics</h1>
+        <nav>
+            <a href="/">Home</a>
+            {% if session.get('user') %}
+            <a href="/logout">Exit ({{ session['user'] }})</a>
+            {% else %}
+            <a href="/login">Auth</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer
+        style="text-align: center; color: var(--text-secondary); padding: 60px; font-size: 0.75rem; letter-spacing: 0.02em;">
+        REPOSITORY &copy; 2026
+    </footer>
 </body>
+
 </html>

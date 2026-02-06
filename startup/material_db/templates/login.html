@@ -1,23 +1,60 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<title>Login</title>
-<style>
-body { background:#0f172a; color:white; font-family:Arial; }
-form { width:300px; margin:100px auto; }
-input,button { width:100%; padding:10px; margin:5px; }
-button { background:#ec4899; border:none; color:white; }
-</style>
+    <title>Login</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial;
+        }
+
+        form {
+            width: 300px;
+            margin: 100px auto;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            background: #ec4899;
+            border: none;
+            color: white;
+        }
+    </style>
 </head>
+
 <body>
 
-<form method="post">
-    <h2>Login</h2>
-    <input name="username" placeholder="Username" required>
-    <input name="password" type="password" placeholder="Password" required>
-    <button>Login</button>
-    {% if error %}<p>{{ error }}</p>{% endif %}
-</form>
+    {% extends 'base.html' %}
+    {% block content %}
+
+    <section class="card" style="max-width: 400px; margin: 80px auto;">
+        <h2 style="text-align: center; font-size: 1.4rem;">Auth</h2>
+        {% if error %}
+        <div class="status error">{{ error }}</div>
+        {% endif %}
+        <form method="post">
+            <div class="mb-24">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="admin" required>
+            </div>
+            <div class="mb-24">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="w-full">Continue</button>
+        </form>
+    </section>
+
+    {% endblock %}
 
 </body>
+
 </html>

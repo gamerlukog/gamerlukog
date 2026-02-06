@@ -1,10 +1,21 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<h3>Upload Excel File</h3>
-<form method="POST" enctype="multipart/form-data">
-    <input type="file" name="file" accept=".xlsx">
-    <button>Upload</button>
-</form>
+<section class="card" style="max-width: 600px; margin: 40px auto;">
+    <h3>Datasets</h3>
+    <p class="mb-24" style="color: var(--text-secondary); font-size: 0.85rem;">Select an Excel or CSV file to integrate
+        into the repository.</p>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <div class="mb-24">
+            <input type="file" name="file" accept=".xlsx, .csv" required>
+        </div>
+        <button type="submit" class="w-full">Upload</button>
+    </form>
+
+    <div class="mt-24" style="text-align: center;">
+        <a href="/" style="color: var(--text-secondary); text-decoration: none; font-size: 0.8rem;">&larr; Back</a>
+    </div>
+</section>
 
 {% endblock %}
